@@ -991,7 +991,6 @@ async function connect(){
     render(); toast('Connected to '+site+' as '+nm);
   }catch(e){ S.liveErr=String(e&&e.message||e); render(); }
 }
-document.addEventListener('pointerdown',()=>{ if(S.ext&&!S.fsTried&&!document.fullscreenElement){ S.fsTried=1; document.documentElement.requestFullscreen?.().catch(()=>{}); } });
 S.view = V[location.hash.slice(1)]?location.hash.slice(1):'start'; S.mode=S.view==='start'?'blank':'trial';
 if(S.mode==='blank') agentBlank(); else agentInit(); render(); connect();
 </script>
