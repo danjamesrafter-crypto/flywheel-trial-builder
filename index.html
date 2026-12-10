@@ -332,6 +332,7 @@ h2{font-weight:600;font-size:18px;letter-spacing:-.01em}
 .livechip{font:500 11px var(--f-mono);color:var(--green-text);background:var(--green-wash);border-radius:999px;padding:2px 9px}
 .gsel{font:400 12px var(--f-mono);border:1px solid var(--pill-border);border-radius:6px;background:var(--card);padding:1px 4px}
 </style>
+<script src="https://danjamesrafter-crypto.github.io/home-launcher-harness/fw-apps.js"></script>
 </head>
 <body>
 
@@ -980,6 +981,7 @@ async function connect(){
   if(!window.Flywheel){ S.liveErr='Extension SDK failed to load from cdn.flywheel.io.'; render(); return; }
   try{
     S.ext=await Flywheel.initExtension({scope:'ReadWrite',validateOrigin:o=>/^https:\/\/[a-z0-9.-]+\.flywheel\.io$/.test(o)});
+    window.FWAPPS&&FWAPPS.attach(S.ext,{app:'trial'});
     const me=await api('GET','/api/users/self');
     let groups=[]; try{ const g=await api('GET','/api/groups'); groups=Array.isArray(g)?g:(g.results||[]); }catch(_){}
     let site='flywheel'; try{ site=new URL(document.referrer).host.split('.')[0]; }catch(_){}
